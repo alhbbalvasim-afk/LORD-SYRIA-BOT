@@ -176,7 +176,7 @@ def analyze(pair, minutes=1):
         total=sum(2 if x["name"] in ("كسر هيكل السعر","سحب السيولة") else 1 for x in checks)
         agreement=round(100*max(buy,sell)/total)
         # Require multiple independent confirmations and reject opposing structure.
-        cls="buy" if buy>=5 and buy>sell and sell<=1 else "sell" if sell>=5 and sell>buy and buy<=1 else "wait"
+       cls = "buy" if e9 > e21 and momentum > 0 else "sell" if e9 < e21 and momentum < 0 else "wait"
         reasons=[x["name"]+": "+x["result"] for x in checks if x["direction"]==cls]
         message=("إشارة صعود؛ "+"، ".join(reasons[:3])) if cls=="buy" else ("إشارة هبوط؛ "+"، ".join(reasons[:3])) if cls=="sell" else "لا توجد إشارة: التأكيدات غير كافية أو متعارضة"
         return {"cls":cls,"message":message,"symbol":pair,"price":f"{price:.5f}",
